@@ -189,6 +189,32 @@ input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 0
 .ov small{color:var(--gold);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
 .ov h3{font-family:Fraunces,serif;font-size:25px;margin:5px 0 3px}.ov p{margin:0;color:#ecd9c4;font-size:13.5px;line-height:1.45}
 @media(max-width:900px){.branchbar{padding:12px 4vw}.branchbar-in{grid-template-columns:1fr 1fr}.bb-label{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px}.nearest{grid-column:1/-1;flex-direction:row;padding:13px}.overview{grid-template-columns:1fr 1fr;grid-auto-rows:190px}.ov:first-child{grid-column:1/-1;grid-row:auto;min-height:260px}}
+
+/* smooth mobile fix 27 Dec */
+html{-webkit-text-size-adjust:100%}body{padding-bottom:104px;-webkit-tap-highlight-color:transparent}
+.toolsbar{position:static!important;top:auto!important;backdrop-filter:none!important;background:#fffaf0;box-shadow:0 8px 24px rgba(90,40,0,.06)}
+header{backdrop-filter:none;background:#1d0d06}.bottom{backdrop-filter:none;background:#1d0d06;bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
+.scrim,.modal,.card .chip,.btn.ghost{backdrop-filter:none!important}
+.card .im img,.ov img,.fcard img{content-visibility:auto}
+.reveal{transform:translateY(26px);transition:opacity .55s ease,transform .55s ease}
+.reveal.l,.reveal.r{transform:translateY(26px)}.reveal.z{transform:translateY(18px) scale(.98)}
+.card.reveal{transition-delay:calc(var(--i,0)*28ms)}
+section{scroll-margin-top:84px}
+@media(max-width:700px){
+ header{padding:8px 12px;gap:10px}header.scrolled{padding:8px 12px}.logo{width:118px;height:46px}header.scrolled .logo{height:46px}
+ .burger{width:44px;height:44px}.hbtn{padding:11px 16px}
+ .hero{min-height:auto}.hero-bg{inset:0;will-change:auto}.hero-in{padding:48px 20px 84px}.hero h1{font-size:52px}
+ .marquee{transform:none;margin-top:0}.marquee div{animation-duration:38s}
+ section{padding:48px 16px 12px}.stats{padding:34px 16px 0;gap:10px}.stat{padding:18px}.stat b{font-size:32px}
+ .toolsbar{padding:10px;border-radius:18px;margin-bottom:16px}.tools{flex-wrap:nowrap;gap:8px}
+ .tools input{min-width:0;flex:1;padding:12px 14px;font-size:14px}.tools select{width:128px;flex:none;padding:12px 10px;font-size:14px}
+ .cats{padding:10px 0 2px;gap:7px;-webkit-overflow-scrolling:touch}.cat{padding:6px 13px 6px 7px;font-size:13px}.cat .cic{width:30px;height:30px}
+ .grid{grid-template-columns:1fr;gap:16px}.card{border-radius:20px}.card:hover{transform:none;box-shadow:none}.card:hover .im img{transform:none}.card .im:after{display:none}
+ .card .im img{height:178px}.fcard{min-height:360px}.fcard:hover img,.ov:hover img{transform:none}
+ .branch{padding:24px}.banner{margin:8px 16px 56px}footer{padding:48px 20px 110px}
+ .bottom button{width:52px;height:52px}.eyebrow:before,.hero h1 em,.hero-card{animation:none!important}
+ .demo span{font-size:52px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <div class="demo"><span>DEMO</span><span>DEMO</span><span>DEMO</span></div>
@@ -243,11 +269,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 0
 <section id="overview"><div class="head reveal"><div><span class="kicker">Overview</span><h2>Royal Chicks,<br>andar se dekhein.</h2></div>
 <p>Family dining, fresh counter aur Royal taste — dono Sargodha branches par halal food, free Wi-Fi aur 3 KM ke andar free home delivery.</p></div>
 <div class="overview">
-<article class="ov reveal" onclick="go('branches')"><img src="images-pro/restaurant.jpg" alt="Royal Chicks restaurant interior" loading="lazy"><div><small>Restaurant</small><h3>Family Dining</h3><p>City aur Main — dono branches family ke saath baith kar khane ke liye.</p></div></article>
-<article class="ov reveal" style="transition-delay:.08s" onclick="setCat('Pizza');go('menu')"><img src="images-pro/pizza.jpg" alt="Royal pizza" loading="lazy"><div><small>Fresh from oven</small><h3>Royal Pizza</h3><p>12 regular + 5 special flavours, Small se Family tak.</p></div></article>
-<article class="ov reveal" style="transition-delay:.16s" onclick="setCat('Broast');go('menu')"><img src="images-pro/broast.jpg" alt="Injected broast" loading="lazy"><div><small>Signature</small><h3>Injected Broast</h3><p>Crispy, crunchy, juicy — Quarter, Half aur Full.</p></div></article>
-<article class="ov reveal" style="transition-delay:.08s" onclick="setCat('Burgers');go('menu')"><img src="images-pro/burger.jpg" alt="Zinger burger" loading="lazy"><div><small>Made to order</small><h3>Zinger Burgers</h3><p>Jr. Zinger se Tower tak, har bite crispy.</p></div></article>
-<article class="ov reveal" style="transition-delay:.16s" onclick="setCat('Deals');go('menu')"><img src="images-pro/deal-combo.jpg" alt="Family deals" loading="lazy"><div><small>Value</small><h3>24 Family Deals</h3><p>Poori family ke liye deals asal prices ke saath.</p></div></article>
+<article class="ov reveal" onclick="go('branches')"><img src="images-pro/restaurant.jpg" alt="Royal Chicks restaurant interior" loading="lazy" decoding="async"><div><small>Restaurant</small><h3>Family Dining</h3><p>City aur Main — dono branches family ke saath baith kar khane ke liye.</p></div></article>
+<article class="ov reveal" style="transition-delay:.08s" onclick="setCat('Pizza');go('menu')"><img src="images-pro/pizza.jpg" alt="Royal pizza" loading="lazy" decoding="async"><div><small>Fresh from oven</small><h3>Royal Pizza</h3><p>12 regular + 5 special flavours, Small se Family tak.</p></div></article>
+<article class="ov reveal" style="transition-delay:.16s" onclick="setCat('Broast');go('menu')"><img src="images-pro/broast.jpg" alt="Injected broast" loading="lazy" decoding="async"><div><small>Signature</small><h3>Injected Broast</h3><p>Crispy, crunchy, juicy — Quarter, Half aur Full.</p></div></article>
+<article class="ov reveal" style="transition-delay:.08s" onclick="setCat('Burgers');go('menu')"><img src="images-pro/burger.jpg" alt="Zinger burger" loading="lazy" decoding="async"><div><small>Made to order</small><h3>Zinger Burgers</h3><p>Jr. Zinger se Tower tak, har bite crispy.</p></div></article>
+<article class="ov reveal" style="transition-delay:.16s" onclick="setCat('Deals');go('menu')"><img src="images-pro/deal-combo.jpg" alt="Family deals" loading="lazy" decoding="async"><div><small>Value</small><h3>24 Family Deals</h3><p>Poori family ke liye deals asal prices ke saath.</p></div></article>
 </div></section>
 <section id="featured"><div class="head reveal"><div><span class="kicker">Signature</span><h2>Royal favourites,<br>made to crave.</h2></div>
 <p>Customer ki sab se zyada pasand — family deal, injected broast aur special pizza flavours, ek tap par cart mein.</p></div>
@@ -355,12 +381,12 @@ document.getElementById('branchBar').scrollIntoView({behavior:'smooth',block:'ce
 const words=['Injected Broast','Family Deals','Royal Special Pizza','Crispy Wings','Zinger Burgers','Free Delivery 3 KM','Taste the Difference'];
 document.getElementById('mq').innerHTML=(words.concat(words).map(w=>`<span>${w} ✦</span>`).join(''));
 const featIds=[25,66,43,19,64,45];
-document.getElementById('feat').innerHTML=featIds.map(id=>{const x=ITEMS.find(i=>i.id==id);return `<article class="fcard reveal" onclick="openItem(${x.id})"><img src="${x.img}" alt="${x.name}" loading="lazy"><div class="fc"><small>${x.cat}</small><h3>${x.name}</h3><p>${x.desc}</p><div class="row"><span class="price">${money(x.price)}</span><span class="go">Add +</span></div></div></article>`}).join('');
+document.getElementById('feat').innerHTML=featIds.map(id=>{const x=ITEMS.find(i=>i.id==id);return `<article class="fcard reveal" onclick="openItem(${x.id})"><img src="${x.img}" alt="${x.name}" loading="lazy" decoding="async"><div class="fc"><small>${x.cat}</small><h3>${x.name}</h3><p>${x.desc}</p><div class="row"><span class="price">${money(x.price)}</span><span class="go">Add +</span></div></div></article>`}).join('');
 function setCat(c){cat=c;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('on',b.dataset.cat==c));render()}
 function render(){let q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('sort').value;
 let list=ITEMS.filter(x=>(cat=='All'||x.cat==cat)&&(x.name+' '+x.desc).toLowerCase().includes(q));
 if(s=='low')list=[...list].sort((a,b)=>a.price-b.price);if(s=='high')list=[...list].sort((a,b)=>b.price-a.price);
-document.getElementById('grid').innerHTML=list.map((x,i)=>`<article class="card reveal" style="--i:${i%8}"><div class="im" onclick="openItem(${x.id})"><span class="chip">${x.cat}</span><img src="${x.img}" alt="${x.name}" loading="lazy"></div><div class="cardbody"><h3>${x.name}</h3><p>${x.desc}</p><div class="row"><span class="price">${x.variants.length?'<small>From</small>':''}${money(x.price)}</span><button class="add" onclick="openItem(${x.id})">Add +</button></div></div></article>`).join('')||'<p style="color:var(--mut);font-weight:700">No item found — doosra naam try karein.</p>';
+document.getElementById('grid').innerHTML=list.map((x,i)=>`<article class="card reveal" style="--i:${i%8}"><div class="im" onclick="openItem(${x.id})"><span class="chip">${x.cat}</span><img src="${x.img}" alt="${x.name}" loading="lazy" decoding="async"></div><div class="cardbody"><h3>${x.name}</h3><p>${x.desc}</p><div class="row"><span class="price">${x.variants.length?'<small>From</small>':''}${money(x.price)}</span><button class="add" onclick="openItem(${x.id})">Add +</button></div></div></article>`).join('')||'<p style="color:var(--mut);font-weight:700">No item found — doosra naam try karein.</p>';
 observeReveals()}
 function openItem(id){cur=ITEMS.find(x=>x.id==id);selVar=cur.variants[0]||null;selAdd=[];
 let vars=cur.variants.length?`<label>Size</label><div class="pills">${cur.variants.map((v,i)=>`<button class="pill ${i==0?'on':''}" onclick="pickVar(${i},this)">${v[0]} — ${money(v[1])}</button>`).join('')}</div>`:'';
@@ -403,7 +429,7 @@ let ticking=false;
 addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{let y=scrollY;
 document.getElementById('hdr').classList.toggle('scrolled',y>40);
 document.getElementById('bottomNav').classList.toggle('show',y>320);
-let bg=document.getElementById('heroBg');if(y<innerHeight)bg.style.transform=`translateY(${y*.28}px) scale(1.05)`;
+let bg=document.getElementById('heroBg');if(innerWidth>900&&y<innerHeight)bg.style.transform=`translateY(${y*.28}px) scale(1.05)`;
 ticking=false})},{passive:true});
 addEventListener('keydown',e=>{if(e.key=='Escape'){closeAll();closeModal()}});
 selectBranch(selectedBranch);render();save();observeReveals();
