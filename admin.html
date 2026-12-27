@@ -1,14 +1,39 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Royal Chicks Admin</title>
-<style>body{font-family:system-ui,Arial;background:#fff8ec;margin:0;padding:24px;color:#21130d}.wrap{max-width:1050px;margin:auto}h1{color:#c40000}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat,.order{background:#fff;border:1px solid #f0d9b5;border-radius:18px;padding:18px;margin:14px 0}.stat b{font-size:30px}select,input{padding:11px;border:1px solid #ddd;border-radius:10px}button{background:#d90000;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800}</style></head>
-<body><div class="wrap"><h1>Royal Chicks — Admin Panel</h1><p>Demo admin. Orders placed on this same phone/browser appear here. Final version mein Firebase/database se har phone ke orders ek jagah ayenge.</p>
-<div id="login"><label><b>Admin PIN</b></label><br><br><input id="pin" type="password" placeholder="PIN"> <button onclick="login()">Login</button><p id="err"></p></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Royal Chicks — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Manrope:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#160b06;--red:#c8102e;--gold:#f2b705;--cream:#fff6e9;--line:#ecdcc4;--mut:#7a6558}
+*{box-sizing:border-box}body{font-family:Manrope,system-ui,Arial;background:var(--cream);margin:0;color:var(--ink)}
+.top{background:linear-gradient(90deg,#8f0a20,var(--red),#e85d04);color:#fff;text-align:center;padding:9px;font-weight:900;font-size:13px}.top a{color:var(--gold)}
+header{background:rgba(22,11,6,.94);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 4vw}
+header img{height:54px;width:146px;object-fit:contain;background:#fff;border-radius:13px;padding:4px}
+header b{font-family:Fraunces,serif;font-size:23px}header small{display:block;color:var(--gold);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.wrap{max-width:1080px;margin:auto;padding:34px 5vw 80px}h1{font-family:Fraunces,serif;font-size:clamp(34px,5vw,52px);margin:6px 0}
+.kicker{color:var(--red);font-weight:900;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+.sub{color:var(--mut);line-height:1.65;max-width:680px}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:24px;padding:26px;margin:18px 0;box-shadow:0 18px 44px rgba(60,20,0,.08);animation:up .7s cubic-bezier(.16,.8,.24,1) both}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{background:#160b06;color:#fff;border-radius:22px;padding:24px;animation:up .7s both;transition:.35s}.stat:hover{transform:translateY(-5px)}
+.stat b{font-family:Fraunces,serif;font-size:40px;color:var(--gold)}.stat span{display:block;color:#d9c3ab;font-weight:700;margin-top:3px}
+input,select{padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-weight:700;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.12)}
+button{background:linear-gradient(135deg,var(--red),#e85d04);color:#fff;border:0;border-radius:999px;padding:13px 24px;font-weight:900;cursor:pointer;transition:.3s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(200,16,46,.4)}
+.order h3{margin:0 0 6px;font-size:20px}.order p{color:var(--mut);line-height:1.65;margin:4px 0}
+.badge{display:inline-block;background:#fff1d6;color:#8a5a00;border:1px solid #f0d48a;padding:5px 12px;border-radius:999px;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.total{font-size:22px;font-weight:900;color:var(--red)}#err{color:var(--red);font-weight:800}
+</style></head><body>
+<div class="top">DEMO WEBSITE — Create Your Website: <a href="https://wa.me/923114033546">0311 4033546</a></div>
+<header><img src="images/logo.jpg" alt="Royal Chicks"><div><b>Royal Chicks</b><small>Admin Panel</small></div></header>
+<div class="wrap"><span class="kicker">Orders Dashboard</span><h1>Admin Panel</h1>
+<p class="sub">Demo admin — is phone/browser se kiye gaye orders yahan dikhte hain. Final version mein database se har phone ke orders ek hi jagah live ayenge.</p>
+<div class="card" id="login"><label><b>Admin PIN</b></label><br><br><input id="pin" type="password" placeholder="PIN" onkeydown="if(event.key=='Enter')login()"> <button onclick="login()">Login</button><p id="err"></p></div>
 <div id="app" style="display:none"><div class="stats" id="stats"></div><div id="orders"></div></div></div>
 <script>
-function login(){if(pin.value!=='1234'){err.textContent='Wrong PIN';return}loginBox()}
-function loginBox(){document.getElementById('login').style.display='none';app.style.display='block';draw()}
+function login(){if(pin.value!=='1234'){err.textContent='Wrong PIN';return}document.getElementById('login').style.display='none';app.style.display='block';draw()}
 function draw(){let o=JSON.parse(localStorage.getItem('rc_orders')||'[]');let sales=o.reduce((s,x)=>s+x.total,0);
-stats.innerHTML=[['Total Orders',o.length],['Pending',o.filter(x=>x.status=='Pending').length],['Approved',o.filter(x=>x.status=='Approved').length],['Sales','Rs. '+sales.toLocaleString()]].map(x=>`<div class="stat"><b>${x[1]}</b><br>${x[0]}</div>`).join('');
-orders.innerHTML=o.length?o.map((x,i)=>`<div class="order"><b>${x.id}</b> — ${x.time}<br>${x.name} • ${x.phone}<br>${x.branch} • ${x.type}<br>${x.address||''}<br><br>${x.items.map(y=>y.qty+' x '+y.name+' — Rs. '+(y.price*y.qty).toLocaleString()).join('<br>')}<br><br><b>Total Rs. ${x.total.toLocaleString()}</b><br><br>
-<select onchange="setStatus(${i},this.value)">${['Pending','Approved','Processing','Delivered','Cancelled'].map(s=>`<option ${s==x.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<div class="order">No orders yet. Website se test order karke yahan check karein.</div>'}
+stats.innerHTML=[['Total Orders',o.length],['Pending',o.filter(x=>x.status=='Pending').length],['Approved',o.filter(x=>x.status=='Approved').length],['Sales','Rs. '+sales.toLocaleString()]].map((x,i)=>`<div class="stat" style="animation-delay:${i*0.08}s"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+orders.innerHTML=o.length?o.map((x,i)=>`<div class="card order" style="animation-delay:${i*0.06}s"><h3>${x.id} <span class="badge">${x.status}</span></h3><p>${x.time}<br>${x.name} · ${x.phone}<br>${x.branch} · ${x.type}<br>${x.address||''}${x.note?'<br>Note: '+x.note:''}</p><p>${x.items.map(y=>y.qty+' x '+y.name+(y.addons?' ('+y.addons+')':'')+' — Rs. '+(y.price*y.qty).toLocaleString()).join('<br>')}</p><p class="total">Total Rs. ${x.total.toLocaleString()}</p>
+<select onchange="setStatus(${i},this.value)">${['Pending','Approved','Processing','Delivered','Cancelled'].map(s=>`<option ${s==x.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<div class="card">No orders yet. Website se test order karke yahan check karein.</div>'}
 function setStatus(i,s){let o=JSON.parse(localStorage.getItem('rc_orders')||'[]');o[i].status=s;localStorage.setItem('rc_orders',JSON.stringify(o));draw()}
 </script></body></html>
