@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Royal Chicks Admin</title>
+<style>body{font-family:system-ui,Arial;background:#fff8ec;margin:0;padding:24px;color:#21130d}.wrap{max-width:1050px;margin:auto}h1{color:#c40000}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat,.order{background:#fff;border:1px solid #f0d9b5;border-radius:18px;padding:18px;margin:14px 0}.stat b{font-size:30px}select,input{padding:11px;border:1px solid #ddd;border-radius:10px}button{background:#d90000;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800}</style></head>
+<body><div class="wrap"><h1>Royal Chicks — Admin Panel</h1><p>Demo admin. Orders placed on this same phone/browser appear here. Final version mein Firebase/database se har phone ke orders ek jagah ayenge.</p>
+<div id="login"><label><b>Admin PIN</b></label><br><br><input id="pin" type="password" placeholder="PIN"> <button onclick="login()">Login</button><p id="err"></p></div>
+<div id="app" style="display:none"><div class="stats" id="stats"></div><div id="orders"></div></div></div>
+<script>
+function login(){if(pin.value!=='1234'){err.textContent='Wrong PIN';return}loginBox()}
+function loginBox(){document.getElementById('login').style.display='none';app.style.display='block';draw()}
+function draw(){let o=JSON.parse(localStorage.getItem('rc_orders')||'[]');let sales=o.reduce((s,x)=>s+x.total,0);
+stats.innerHTML=[['Total Orders',o.length],['Pending',o.filter(x=>x.status=='Pending').length],['Approved',o.filter(x=>x.status=='Approved').length],['Sales','Rs. '+sales.toLocaleString()]].map(x=>`<div class="stat"><b>${x[1]}</b><br>${x[0]}</div>`).join('');
+orders.innerHTML=o.length?o.map((x,i)=>`<div class="order"><b>${x.id}</b> — ${x.time}<br>${x.name} • ${x.phone}<br>${x.branch} • ${x.type}<br>${x.address||''}<br><br>${x.items.map(y=>y.qty+' x '+y.name+' — Rs. '+(y.price*y.qty).toLocaleString()).join('<br>')}<br><br><b>Total Rs. ${x.total.toLocaleString()}</b><br><br>
+<select onchange="setStatus(${i},this.value)">${['Pending','Approved','Processing','Delivered','Cancelled'].map(s=>`<option ${s==x.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<div class="order">No orders yet. Website se test order karke yahan check karein.</div>'}
+function setStatus(i,s){let o=JSON.parse(localStorage.getItem('rc_orders')||'[]');o[i].status=s;localStorage.setItem('rc_orders',JSON.stringify(o));draw()}
+</script></body></html>
