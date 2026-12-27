@@ -259,6 +259,46 @@ body.cart-open .panel{visibility:visible}
  .bottom button{width:47px;height:47px}.tools select{width:108px}
  .bsel b{font-size:14px}.bsel span{font-size:11.5px}
 }
+
+/* category overlap + full mobile audit fix 27 Dec */
+.cats{display:flex;flex-wrap:nowrap;gap:9px;overflow-x:auto;overflow-y:hidden;padding:12px 2px 6px;scroll-padding-left:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cat{flex:0 0 auto;flex-shrink:0;width:max-content;max-width:none;white-space:nowrap}
+.cat .cic{flex:0 0 auto}
+.drawer-nav .cats-nav button{flex:0 0 auto;white-space:nowrap}
+.marquee div span{flex:0 0 auto}
+.cta .btn,.branch .bacts a,.branch .bacts button,.pill{flex:0 0 auto}
+.bottom button{flex:0 0 auto}
+header .burger,header .hbtn{flex:0 0 auto}
+.row .add,.row .go,.fcard .go{flex:0 0 auto;white-space:nowrap}
+.line>div:first-child{min-width:0;overflow-wrap:break-word}
+.qty{flex:0 0 auto}.qty button{flex:0 0 auto}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.tools input{width:100%;min-width:0}
+.tools select{width:auto;min-width:168px;max-width:210px;padding-right:34px;text-overflow:ellipsis}
+.bsel.on{padding-right:78px}
+@media(max-width:700px){
+ .tools{grid-template-columns:minmax(0,1fr) 150px;gap:8px}
+ .tools input{padding:12px 14px;font-size:14px}
+ .tools select{width:150px;min-width:150px;max-width:150px;padding:12px 28px 12px 12px;font-size:13.5px}
+ .cats{gap:8px;padding:11px 2px 5px}
+ .cat{padding:6px 14px 6px 7px;font-size:13px;gap:8px}
+ .cat:hover{transform:none}
+ .step{padding:18px}.step b{font-size:40px}
+ .ov h3{font-size:20px}.ov div{padding:14px}.ov p{font-size:12.5px}
+ .stat{padding:16px 14px}.stat span{font-size:13px}
+ .bsel.on{padding-right:70px}
+ .sheet h2{font-size:28px}.sheet .dim img{height:210px}
+ .drawer-nav a.big{font-size:24px}
+ .branch h3{font-size:26px;padding-right:74px}
+ .fcard h3{font-size:26px}
+}
+@media(max-width:380px){
+ .tools{grid-template-columns:minmax(0,1fr) 142px}
+ .tools select{width:142px;min-width:142px;max-width:142px;font-size:13px;padding-left:10px}
+ .tools input{padding-left:12px;padding-right:10px}
+ .cat{font-size:12.5px;padding-right:12px}
+ .bsel.on{padding-right:64px}.bsel em{font-size:9px;padding:3px 6px}
+}
 </style></head><body>
 <div class="demo"><span>DEMO</span><span>DEMO</span><span>DEMO</span></div>
 <div class="top">DEMO WEBSITE — Create Your Website: <a href="https://wa.me/923114033546">0311 4033546</a></div>
@@ -339,7 +379,7 @@ body.cart-open .panel{visibility:visible}
 <section id="menu"><div class="head reveal"><div><span class="kicker">Full Menu</span><h2>Every deal, every flavour,<br>real prices.</h2></div>
 <p>Search, choose a category, tap an item to select its size and add-ons, then confirm on WhatsApp.</p></div>
 <div class="toolsbar reveal z"><div class="tools">
-<input id="q" placeholder="Search pizza, burger, broast, deal..." oninput="render()">
+<input id="q" placeholder="Search food..." oninput="render()">
 <select id="sort" onchange="render()"><option value="">Recommended</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
 <div class="cats" id="cats"></div></div>
 <div class="grid" id="grid"></div></section>
